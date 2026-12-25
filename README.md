@@ -77,3 +77,7 @@ pytest
 
 Google Maps scraping is built on [eagapov-dev/google-maps-scraper](https://github.com/eagapov-dev/google-maps-scraper)
 (MIT), vendored in [`vendor/google_maps_scraper`](vendor/google_maps_scraper).
+
+## License
+
+[MIT](LICENSE). The vendored scraper keeps its own [MIT license](vendor/google_maps_scraper/LICENSE).
