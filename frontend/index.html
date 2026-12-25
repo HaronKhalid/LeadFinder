@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadFinder — Local Business Lead Intelligence Platform</title>
+  <meta name="description" content="Discover, enrich, and score high-value local business leads. Find businesses with no website, extract verified emails, and prioritize sales outreach.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="/" class="logo-wrapper">
+        <div class="logo-icon">🎯</div>
+        <div class="logo-text">
+          <h1>LeadFinder</h1>
+          <span>Lead Intelligence Engine</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          <span>Open-Source Scraper Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px;">
+
+    <!-- Discovery Engine (Search Section - Section 25) - Placed at Top -->
+    <section class="search-section" id="searchSection">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2><span>⚡</span> Business Discovery Engine</h2>
+          <p class="section-desc">Search local businesses by niche and geographic area. Discovers, normalizes, deduplicates, and scores opportunities automatically.</p>
+        </div>
+      </div>
+
+      <form id="searchForm">
+        <div class="search-form-grid">
+          <!-- Niche / Category -->
+          <div class="input-group">
+            <label class="input-label" for="inputNiche">Business Niche / Category</label>
+            <input type="text" id="inputNiche" class="input-field" placeholder="e.g. Dentists, Gyms, Clinics..." value="Dentists" required>
+            <div class="presets-row">
+              <span class="preset-chip preset-niche" data-val="Dentists">Dentists</span>
+              <span class="preset-chip preset-niche" data-val="Gyms">Gyms</span>
+              <span class="preset-chip preset-niche" data-val="Clinics">Clinics</span>
+              <span class="preset-chip preset-niche" data-val="Real Estate">Real Estate</span>
+              <span class="preset-chip preset-niche" data-val="Contractors">Contractors</span>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="input-group">
+            <label class="input-label" for="inputLocation">Geographic Location / City</label>
+            <input type="text" id="inputLocation" class="input-field" placeholder="e.g. Islamabad, Lahore, Dallas..." value="Islamabad" required>
+            <div class="presets-row">
+              <span class="preset-chip preset-loc" data-val="Islamabad">Islamabad</span>
+              <span class="preset-chip preset-loc" data-val="Lahore">Lahore</span>
+              <span class="preset-chip preset-loc" data-val="Rawalpindi">Rawalpindi</span>
+              <span class="preset-chip preset-loc" data-val="Karachi">Karachi</span>
+              <span class="preset-chip preset-loc" data-val="Dallas">Dallas</span>
+            </div>
+          </div>
+
+          <!-- Limit / Target Leads Count -->
+          <div class="input-group">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label class="input-label" for="inputLimit">Target Leads Count</label>
+              <span id="limitBadge" style="font-size: 11px; color: var(--accent-cyan); font-weight: 600;">Custom</span>
+            </div>
+            <div style="position: relative; display: flex; align-items: center;">
+              <input type="number" id="inputLimit" class="input-field" placeholder="Enter count or click Max" value="50" min="1" max="5000" style="padding-right: 75px;">
+              <button type="button" id="btnSetMaxLimit" class="btn btn-sm" title="Extract all available listings on Google Maps" style="position: absolute; right: 6px; height: 32px; padding: 0 10px; background: rgba(6, 182, 212, 0.2); border: 1px solid var(--accent-cyan); color: #fff; font-size: 11px; font-weight: 700; border-radius: var(--radius-sm); cursor: pointer;">
+                ⚡ MAX
+              </button>
+            </div>
+            <div class="presets-row">
+              <span class="preset-chip preset-limit" data-val="25">25</span>
+              <span class="preset-chip preset-limit" data-val="50">50</span>
+              <span class="preset-chip preset-limit" data-val="100">100</span>
+              <span class="preset-chip preset-limit" data-val="250">250</span>
+              <span class="preset-chip preset-limit" data-val="500">500</span>
+              <span class="preset-chip preset-limit" data-val="1000" style="color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.4);">⚡ All (Max)</span>
+            </div>
+          </div>
+
+          <!-- Provider Selection -->
+          <div class="input-group">
+            <label class="input-label" for="selectProvider">Discovery Provider</label>
+            <select id="selectProvider" class="input-field">
+              <option value="local_scraper" selected>Open-Source Playwright (Live)</option>
+              <option value="mock">Simulated / Mock (Instant Demo)</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="hidden" id="inputRadius" value="25">
+
+        <!-- Filters & Submit Bar -->
+        <div class="filters-bar">
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="checkNoWebsite">
+              <span>Only Without Website</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="checkClearBeforeSearch">
+              <span>Clear previous leads for new search</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="checkPhone">
+              <span>Phone Required</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="checkEmail">
+              <span>Email Available</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnSubmitSearch">
+            <span>⚡</span> Launch Discovery Engine
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Live Search Progress Drawer (Section 23) -->
+    <section class="progress-panel" id="progressPanel">
+      <div class="progress-header">
+        <div class="progress-title">
+          <div class="spinner"></div>
+          <span id="progressAction">Searching and extracting listings...</span>
+        </div>
+        <span class="stat-value" id="progressPct" style="font-size: 20px; color: var(--accent-cyan);">0%</span>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+
+      <div class="progress-stats-strip">
+        <div class="p-stat">Found: <span id="progressTotal">0</span></div>
+        <div class="p-stat">Extracted: <span id="progressProcessed">0</span></div>
+        <div class="p-stat">Duplicates Filtered: <span id="progressDuplicates">0</span></div>
+      </div>
+
+      <div class="live-logs-terminal" id="liveLogsTerminal">
+        <div>[00:00:00] Waiting for search job initialization...</div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip (Section 24) - Placed below Discovery Engine -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card" style="--stat-accent: var(--accent-cyan);">
+        <div class="stat-header">
+          <span class="stat-title">Total Businesses</span>
+          <div class="stat-icon">🏢</div>
+        </div>
+        <div class="stat-value" id="statTotalBusinesses">0</div>
+        <div class="stat-sub">Across all searches</div>
+      </div>
+
+      <div class="stat-card" style="--stat-accent: var(--accent-rose);">
+        <div class="stat-header">
+          <span class="stat-title">Hot Leads (90+)</span>
+          <div class="stat-icon">🔥</div>
+        </div>
+        <div class="stat-value" id="statHotLeads" style="color: #f87171;">0</div>
+        <div class="stat-sub">High sales conversion potential</div>
+      </div>
+
+      <div class="stat-card" style="--stat-accent: var(--accent-amber);">
+        <div class="stat-header">
+          <span class="stat-title">No Website</span>
+          <div class="stat-icon">🚨</div>
+        </div>
+        <div class="stat-value" id="statNoWebsite" style="color: #fbbf24;">0</div>
+        <div class="stat-sub">Web design opportunity</div>
+      </div>
+
+      <div class="stat-card" style="--stat-accent: var(--accent-emerald);">
+        <div class="stat-header">
+          <span class="stat-title">Emails Discovered</span>
+          <div class="stat-icon">✉️</div>
+        </div>
+        <div class="stat-value" id="statEmailsFound" style="color: #34d399;">0</div>
+        <div class="stat-sub">Verified through site crawler</div>
+      </div>
+
+      <div class="stat-card" style="--stat-accent: var(--accent-purple);">
+        <div class="stat-header">
+          <span class="stat-title">Avg Opportunity Score</span>
+          <div class="stat-icon">📊</div>
+        </div>
+        <div class="stat-value" id="statAvgScore" style="color: #c084fc;">0/100</div>
+        <div class="stat-sub">Intelligence rating</div>
+      </div>
+    </section>
+
+    <!-- Results Table Section (Section 26) -->
+    <section class="table-section">
+      <div class="table-toolbar">
+        <div class="filter-pills">
+          <button class="pill-btn active" data-filter="ALL">All Leads</button>
+          <button class="pill-btn pill-hot" data-filter="HOT">🔥 Hot (90+)</button>
+          <button class="pill-btn" data-filter="HIGH">⚡ High (70-89)</button>
+          <button class="pill-btn" data-filter="MEDIUM">✨ Medium (50-69)</button>
+          <button class="pill-btn" data-filter="NO_WEBSITE">🚨 No Website</button>
+          <button class="pill-btn" data-filter="LOW">❄️ Low</button>
+        </div>
+
+        <div class="table-search-box">
+          <input type="text" id="tableSearchInput" class="table-search-input" placeholder="Filter by name, phone, city...">
+          
+          <!-- Actions -->
+          <button class="btn btn-secondary btn-sm" id="btnClearData" title="Clear current leads to start a clean new search" style="border-color: rgba(239, 68, 68, 0.4); color: #fca5a5;">
+            🗑️ Clear Data for New Search
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnExportCsv" title="Export CSV">
+            📥 CSV
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnExportXlsx" title="Export Excel">
+            📊 Excel
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btnExportJson" title="Export JSON">
+            { } JSON
+          </button>
+        </div>
+      </div>
+
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;" id="tableCountLabel">
+        Loading leads...
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Business & Location</th>
+              <th>Website</th>
+              <th>Phone</th>
+              <th>Rating & Reviews</th>
+              <th>Email</th>
+              <th>Socials</th>
+              <th>Opportunity Score</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody">
+            <!-- Populated dynamically by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lead Details Slide-Over Drawer (Section 27) -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="lead-drawer">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerBizName" style="font-family: var(--font-heading); font-size: 20px; color: #fff;">ABC Dental Clinic</h2>
+          <span id="drawerCategory" style="font-size: 13px; color: var(--text-secondary);">Dentist • Islamabad</span>
+        </div>
+        <button class="drawer-close" id="btnCloseDrawer">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Overall Score Card -->
+        <div class="opportunity-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary);">Sales Opportunity Rating</span>
+            <span class="score-badge" id="drawerPriorityBadge">HOT</span>
+          </div>
+
+          <div class="opp-grid">
+            <div class="opp-stat-box">
+              <div class="opp-stat-label">Overall Score</div>
+              <div class="opp-stat-num" id="drawerScoreOverall" style="color: #f87171;">94/100</div>
+            </div>
+            <div class="opp-stat-box">
+              <div class="opp-stat-label">Website Opp</div>
+              <div class="opp-stat-num" id="drawerWebsiteOpp">100%</div>
+            </div>
+            <div class="opp-stat-box">
+              <div class="opp-stat-label">Contactability</div>
+              <div class="opp-stat-num" id="drawerContactScore">95%</div>
+            </div>
+          </div>
+          <div class="opp-stat-box" style="margin-top: 8px;">
+            <div class="opp-stat-label">Business Strength</div>
+            <div class="opp-stat-num" id="drawerBizStrength" style="color: #6ee7b7;">85%</div>
+          </div>
+        </div>
+
+        <!-- Score Breakdown Reasons -->
+        <div>
+          <h3 style="font-size: 14px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Why This Lead Is Prioritized</h3>
+          <ul class="reasons-list" id="drawerReasonsList">
+            <!-- Dynamic reasons -->
+          </ul>
+        </div>
+
+        <!-- Pitch Recommendations -->
+        <div>
+          <h3 style="font-size: 14px; font-weight: 600; color: var(--accent-amber); text-transform: uppercase;">Recommended Outreach Pitch Angles</h3>
+          <ul class="pitches-list" id="drawerPitchesList">
+            <!-- Dynamic pitch angles -->
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="opportunity-card">
+          <h3 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 12px;">Contact Information</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <div><strong>📞 Phone:</strong> <span id="drawerPhone">+92 ...</span></div>
+            <div><strong>✉️ Email:</strong> <span id="drawerEmail">info@...</span></div>
+            <div><strong>🌐 Website:</strong> <span id="drawerWebsite">None</span></div>
+            <div><strong>📍 Address:</strong> <span id="drawerAddress">Islamabad</span></div>
+          </div>
+        </div>
+
+        <!-- Digital Audit -->
+        <div class="opportunity-card">
+          <h3 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 12px;">Digital Presence Audit</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <div><strong>Detected CMS / Platform:</strong> <span id="drawerCms">WordPress</span></div>
+            <div><strong>SSL / Security:</strong> <span id="drawerSsl">Active (HTTPS)</span></div>
+            <div><strong>Social Profiles:</strong> <div id="drawerSocials" style="margin-top: 4px;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="btn btn-primary" id="btnEnrichLead" style="flex: 1;">
+          🕷️ Run Website Enrichment
+        </button>
+        <a id="btnOpenMaps" href="#" target="_blank" class="btn btn-secondary">
+          🗺️ Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

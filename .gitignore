@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local data: scraped leads never belong in the repository
+*.db
+*.sqlite3
+exports/
+
+# Private working notes
+scratchpad.md
